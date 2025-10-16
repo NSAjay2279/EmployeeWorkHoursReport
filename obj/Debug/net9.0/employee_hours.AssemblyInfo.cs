@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("employee_hours")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78de3677b618ee651f29b155e58a03fc34decbc1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d6678ca7a1e1a3b0f5d80e7a0801d4080ad9a11d")]
 [assembly: System.Reflection.AssemblyProductAttribute("employee_hours")]
 [assembly: System.Reflection.AssemblyTitleAttribute("employee_hours")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

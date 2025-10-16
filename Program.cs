@@ -17,42 +17,41 @@ class Program {
 	
 	// method to generate HTML
     static string GenerateHtmlReport(List<KeyValuePair<string, double>> sortedTime) {
-        var html = @"
-        <html>
-        <head>
-            <title>Employee Work Report</title>
-            <style>
-                body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f7; }
-                table { border-collapse: collapse; width: 60%; margin: auto; background: #fff; }
-                th, td { border: 1px solid #ccc; padding: 10px 15px; text-align: left; }
-                th { background-color: #4CAF50; color: white; }
-                tr:nth-child(even) { background-color: #f2f2f2; }
-                .low-hours { background-color: #ffcccc !important; } /* Highlight <100 hours */
-                h2 { text-align: center; }
-            </style>
-        </head>
-        <body>
-            <h2>Employee Total Hours Worked</h2>
-            <table>
-                <tr>
-                    <th>Employee Name</th>
-                    <th>Total Hours Worked</th>
-                </tr>";
+        var html = @"<html>
+    <head>
+        <title>Employee Work Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 40px; background: #f7f7f7; }
+            table { border-collapse: collapse; width: 60%; margin: auto; background: #fff; }
+            th, td { border: 1px solid #ccc; padding: 10px 15px; text-align: left; }
+            th { background-color: #4CAF50; color: white; }
+            tr:nth-child(even) { background-color: #f2f2f2; }
+            .low-hours { background-color: #ffcccc !important; } /* Highlight <100 hours */
+            h2 { text-align: center; }
+        </style>
+    </head>
+    <body>
+        <h2>Employee Total Hours Worked</h2>
+        <table>
+            <tr>
+                <th>Employee Name</th>
+                <th>Total Hours Worked</th>
+            </tr>";
 
-        foreach (var entry in sortedTime) {
-            var name = string.IsNullOrEmpty(entry.Key) ? "null" : entry.Key;
-            var rowClass = entry.Value < 100 ? "low-hours" : "";
-            html += $@"
-                <tr class='{rowClass}'>
-                    <td>{name}</td>
-                    <td>{entry.Value:F2}</td>
-                </tr>";
-        }
+            foreach (var entry in sortedTime) {
+                var name = string.IsNullOrEmpty(entry.Key) ? "null" : entry.Key;
+                var rowClass = entry.Value < 100 ? "low-hours" : "";
+                html += $@"
+            <tr class='{rowClass}'>
+                <td>{name}</td>
+                <td>{entry.Value:F2}</td>
+            </tr>";
+            }
 
-        html += @"
-            </table>
-        </body>
-        </html>";
+            html += @"
+        </table>
+    </body>
+</html>";
         return html;
     }
 	
